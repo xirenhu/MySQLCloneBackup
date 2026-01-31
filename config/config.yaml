@@ -1,0 +1,36 @@
+server:
+  port: 3388
+  mode: release
+
+mysql-backup-source:
+  host: "localhost"
+  port: "3306"
+  username: "root"
+  password: "12345678"
+  database: "information_schema"
+
+mysql-metadata-source:
+  host: "localhost"
+  port: "3306"
+  username: "root"
+  password: "12345678"
+  database: "db_backup"
+
+backup-conf:
+  # clone 文件目录
+  #backup_path: /data/mysql_clone_backup
+  backup_path: /tmp/mysql_clone_backup
+  # Binlog mysql-bin.index 文件目录
+  bin_index_path: /data/mysql/log/mysql-bin.index
+  # 元数据 tb_instance 实例 ID
+  tb_instance_id: 104
+  # Bucket 名称
+  bucket_name: local
+  # 全量备份保留天数
+  full_storage_days: 7
+  # binlog 备份保留天数
+  binlog_storage_days: 7
+  # 是否为集群
+  is_cluster: on
+  # 是否开启 Debug
+  debug: off
